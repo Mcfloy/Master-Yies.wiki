@@ -1,3 +1,7 @@
+* Router script
+* Server script
+* Client script
+
 * Getting id
 * Getting summoner's name
 * Getting summoner's champions
