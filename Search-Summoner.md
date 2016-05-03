@@ -1,4 +1,6 @@
-Client side script is [here](https://github.com/Mcfloy/Master-Yies/blob/master/client/mainTemplate/mainTemplate.js), Server side is [here](https://github.com/Mcfloy/Master-Yies/blob/master/server/methods.js)
+*[Router Script](https://github.com/Mcfloy/Master-Yies/blob/master/lib/Router.js)
+*[Client Script](https://github.com/Mcfloy/Master-Yies/blob/master/client/mainTemplate/mainTemplate.js)
+*[Server Script](https://github.com/Mcfloy/Master-Yies/blob/master/server/methods.js)
 
 ### Client Side
 When you search a summoner, the submit event is triggered, and a function is called.
