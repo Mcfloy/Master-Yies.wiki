@@ -46,8 +46,41 @@ waitOn: function () {
 ```
 At first, we ask to get the champions list (from the dabase), and while we don't have it, we wait.
 ### Client Side
-#### Getting Id
-
+#### Global Variables
+```javascript
+tags = [
+  {"name": "Assassin", "points": 0, "champions": 0},
+  {"name": "Fighter", "points": 0, "champions": 0},
+  {"name": "Mage", "points": 0, "champions": 0},
+  {"name": "Support", "points": 0, "champions": 0},
+  {"name": "Tank", "points": 0, "champions": 0},
+  {"name": "Marksman", "points": 0, "champions": 0}
+],
+k = 0,
+summonerTotalPoints = 0,
+arrayChamp = [],
+arrayGlobalPercentages = [
+  {"name": "Assassin", "percentage_global": 0},
+  {"name": "Fighter", "percentage_global": 0},
+  {"name": "Mage", "percentage_global": 0},
+  {"name": "Support", "percentage_global": 0},
+  {"name": "Tank", "percentage_global": 0},
+  {"name": "Marksman", "percentage_global": 0}
+],
+arrayEffectiveness = [
+  {"name": "Assassin", "effectiveness": 0},
+  {"name": "Fighter", "effectiveness": 0},
+  {"name": "Mage", "effectiveness": 0},
+  {"name": "Support", "effectiveness": 0},
+  {"name": "Tank", "effectiveness": 0},
+  {"name": "Marksman", "effectiveness": 0}
+];
+```
+It's not a conventional way to set global variables in Meteor, but it's a way to set global variables in Javascript, and it works.
+* `tags` is the main array that list the points and champions for each role.
+* `k` is an increment variable (used to show the charts)
+* `arrayChamp`
+* `arrayGlobalPercentages` and `arrayEffectiveness`
 ### Server
 * Getting summoner's name
 * Getting summoner's champions
