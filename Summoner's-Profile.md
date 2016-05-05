@@ -46,41 +46,27 @@ waitOn: function () {
 ```
 At first, we ask to get the champions list (from the dabase), and while we don't have it, we wait.
 ### Client Side
-#### Global Variables
+#### Initialization step
 ```javascript
-tags = [
-  {"name": "Assassin", "points": 0, "champions": 0},
-  {"name": "Fighter", "points": 0, "champions": 0},
-  {"name": "Mage", "points": 0, "champions": 0},
-  {"name": "Support", "points": 0, "champions": 0},
-  {"name": "Tank", "points": 0, "champions": 0},
-  {"name": "Marksman", "points": 0, "champions": 0}
-],
-k = 0,
-summonerTotalPoints = 0,
-arrayChamp = [],
-arrayGlobalPercentages = [
-  {"name": "Assassin", "percentage_global": 0},
-  {"name": "Fighter", "percentage_global": 0},
-  {"name": "Mage", "percentage_global": 0},
-  {"name": "Support", "percentage_global": 0},
-  {"name": "Tank", "percentage_global": 0},
-  {"name": "Marksman", "percentage_global": 0}
-],
-arrayEffectiveness = [
-  {"name": "Assassin", "effectiveness": 0},
-  {"name": "Fighter", "effectiveness": 0},
-  {"name": "Mage", "effectiveness": 0},
-  {"name": "Support", "effectiveness": 0},
-  {"name": "Tank", "effectiveness": 0},
-  {"name": "Marksman", "effectiveness": 0}
-];
+Template.summoner.onCreated(function () {
+  [...]
+});
 ```
-It's not a conventional way to set global variables in Meteor, but it's a way to set global variables in Javascript, and it works.
-* `tags` is the main array that list the points and champions for each role.
-* `k` is an increment variable (used to show the charts)
-* `arrayChamp`
-* `arrayGlobalPercentages` and `arrayEffectiveness`
+To initiate some variables, we use the `onCreated` Meteor function, called when you access to the summoner profile.
+Into it, we have Reactive Var (used as global variables) :
+* `this.arrayChamp` is an array to avoid duplicates champions. (Because a champion could have multiple tags, the total points wouldn't be correct if we count twice the same value)
+* `this.tags` will contains the basic data of roles, with mastery points and the number of champions. (The number of champions is not unique, as a Tank Mage will increment the Tank AND the Mage counter)
+`this.arrayGlobalPercentages` and `this.arrayEffectiveness` are two array that will contains specific data about roles. And you may question why i didn't put those into the tags variable, because i need to sort them, and Javascript don't duplicate variables, but just save a reference. When you sort a variable that is a reference of another, you sort the last one, and it's not what i wanted)
+
+```javascript
+this.autorun(function () {
+ [...]
+});
+```
+This function acts like a reactive function (because it depends on the value of a Session variable, when this one changes, the function will be recall).
+Instead of using `Tracker.Autorun`, i use a similar function from Meteor just for a template, to don't overload the others pages and make the Reactive Vars accessible into it. (We need to use `Tags` variable to show charts)
+It's not very useful to explain the chart code in this page, i made some comments in the code.
+
 ### Server
 * Getting summoner's name
 * Getting summoner's champions
