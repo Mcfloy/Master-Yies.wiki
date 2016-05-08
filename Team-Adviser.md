@@ -160,7 +160,7 @@ We search if the summoner exists in the LoL's API :
 We call the `removeRole` function to remove the summoner, and by navigating the DOM we unlock the input, with no value in it and with an add button. 
 
 ```javascript
-submit .select-team-region': function (event) {
+'submit .select-team-region': function (event) {
   event.preventDefault();
   Session.set('team-region', event.currentTarget.teamRegion.value);
   $('.step-1').slideUp("slow");
