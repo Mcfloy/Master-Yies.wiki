@@ -68,8 +68,68 @@ Instead of using `Tracker.Autorun`, i use a similar function from Meteor just fo
 It's not very useful to explain the chart code in this page, i made some comments in the code.
 
 ### Server
-* Getting summoner's name
-* Getting summoner's champions
-* Analyzing data
-* Determining the lane
-* Showing some charts, champions and table
+```javascript
+import { Meteor } from 'meteor/meteor'
+import { HTTP } from 'meteor/http'
+Future = Npm.require('fibers/future');
+```
+We import important modules of Meteor and add Future
+
+```javascript
+Meteor.methods({
+ [...]
+});
+```
+`Meteor.methods` is an array of server function that we create. The client need to use `Meteor.call()' to ask one of those functions.
+
+```javascript
+searchSummoner: function (name, region) {
+  var future = new Future();
+  HTTP.get(`https://${region.toLowerCase()}.api.pvp.net/api/lol/${region}/v1.4/summoner/by-name/${name}?api_key=${api_key}`, {}, function (error, result) {
+    if (result.statusCode === 404)
+      future.throw(new Meteor.Error("search-summoner-404", "Summoner Not Found"));
+    else if (result.statusCode === 500)
+      future.throw(new Meteor.Error("search-summoner-500", "Something bad happened on Riot Servers :("));
+    else
+      future.return(result.data);
+  });
+  try {
+    return future.wait();
+  }
+  catch (e) {
+    throw new Meteor.Error('search-summoner', e.reason);
+  }
+}
+```
+For searching a summoner, we send a HTTP request to the LoL API and ask if he knows someone with a summoner's name given.
+As there's errors, we need to check the statusCode to see what's wrong. If there's no problem we return the result.
+
+Future is here to help me returning correctly what i want, because there's an asynchronous function into a synchronous function, so i need to say to this asynchronous function to wait, but it's not that easy. Future will permits to wait the response of the asynchronous function and, even if it's an error, send it back to the client.
+
+```javascript
+summonerProfile: function (id, region) {
+  try {
+    var result = HTTP.get(`https://${region.toLowerCase()}.api.pvp.net/api/lol/${region}/v1.4/summoner/${id}?api_key=${api_key}`, {});
+    return result.data[Object.keys(result.data)[0]];
+  }
+  catch (e) {
+    throw new Meteor.Error(e);
+  }
+}
+```
+This function send back some informations about the summoner, and if he can't send just a Meteor Error. I know that `Object.keys(result.data)[0]` is not a common situation to use this, but it's just to access to the first node of the response.
+
+```javascript
+summonerChampionsMasteries: function (id, region) {
+  var platforms = {"BR": "BR", "EUNE": "EUN1", "EUW": "EUW1", "JP": "JP1", "KR": "KR", "LAN": "LA1", "LAS": "LA2", "NA": "NA1", "OCE": "OC1", "RU": "RU", "TR": "TR1"};
+  try {
+    var result = HTTP.get(`https://${region}.api.pvp.net/championmastery/location/${platforms[region]}/player/${id}/champions?api_key=${api_key}`, {});
+    return result.data;
+  }
+  catch (e) {
+    throw new Meteor.Error(e.reason);
+  }
+}
+```
+This function will return summoner's champions with mastery points.
+To get the platform, i just use a simple object with key and value.
