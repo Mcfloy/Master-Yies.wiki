@@ -44,7 +44,8 @@ waitOn: function () {
   return Meteor.subscribe('champions');
 }
 ```
-At first, we ask to get the champions list (from the dabase), and while we don't have it, we wait.
+At first, we ask to get the champions list (from the database), and while we don't have it, we wait.
+Note : We use a database with champions just to reduce the waiting delay and to make the page loads faster. There's no redistribution of the official LoL database.
 ### Client Side
 #### Initialization step
 ```javascript
